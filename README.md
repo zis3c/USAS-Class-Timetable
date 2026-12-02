@@ -22,7 +22,7 @@ USAS Class Timetable is a modern, client-side academic schedule portal designed 
 > **Unofficial project.** USAS Class Timetable is an independent student project by **STEM USAS**. It is **not affiliated with, endorsed by, or operated by Universiti Sultan Azlan Shah (USAS)** and is **not the official USAS portal**. Login credentials are sent straight to the official USAS UMC API through a stateless proxy; this project does not store them.
 
 > [!NOTE]
-> Student login requests pass through a stateless Cloudflare Pages Function before reaching the official USAS UMC API. The app does not keep a project database, but the browser stores the session for the current tab and a timetable cache on the device. See the [Privacy Notice](docs/PRIVACY.md) for data flow and storage details.
+> Student login requests pass through a stateless Cloudflare Pages Function before reaching the official USAS UMC API. The app does not keep a project database, but the browser stores the session and timetable cache in `localStorage` on the device until you log out. See the [Privacy Notice](docs/PRIVACY.md) for data flow and storage details.
 
 ## Core Features & Capabilities
 
@@ -57,7 +57,7 @@ Because the portal processes student academic schedules, security and privacy ar
 - **Stateless API Proxy**: Requests pass through a Cloudflare Pages Function to `https://mobile.usas.edu.my`. The app code does not write credentials or sessions to a project database or function logs.
 - **Stateless API Proxy & Anti-Bot**: Login and API requests pass through a Cloudflare Pages Function that enforces an endpoint allowlist and request-size limits. Login is protected by a self-hosted [ALTCHA](https://altcha.org) proof-of-work challenge (no third party, works on iOS/Safari).
 - **Content Security Policy (CSP)**: Restricts script, frame, and connection sources to reduce injection and framing risks.
-- **Browser Storage**: The session is kept in `sessionStorage`; the timetable cache and preferences use `localStorage`. These remain on the device until logout or browser storage is cleared. See the [Privacy Notice](docs/PRIVACY.md).
+- **Browser Storage**: The session, timetable cache, and preferences use `localStorage` so you stay logged in across browser and PWA restarts until you explicitly log out or clear browser storage. See the [Privacy Notice](docs/PRIVACY.md).
 
 ## Tech Stack
 
