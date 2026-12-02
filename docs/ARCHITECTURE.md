@@ -27,7 +27,7 @@ https://mobile.usas.edu.my/umc_v2   (official USAS UMC API)
 
 1. `LoginForm` calls `AuthProvider.login(userId, password)`.
 2. `loginStudentAPI` POSTs to `/api/usas/student/login_student.php` through the Pages Function proxy.
-3. On success, `sid_1`/`sid_2`/`sid_3` are stored in `sessionStorage` and the timetable is cached in `localStorage`. The cache can remain after the browser tab closes; logout or clearing site storage removes it.
+3. On success, `sid_1`/`sid_2`/`sid_3` and the timetable cache are stored in `localStorage` so sessions persist across tab closes and PWA restarts; logout or clearing site storage removes them and syncs across open tabs.
 4. Login throttling state lives in `sessionStorage`.
 
 ## Data layer

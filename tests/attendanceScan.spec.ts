@@ -35,7 +35,7 @@ test('attendance scan modal submits qr and refreshes attendance history', async 
       semester: 'Semester 1',
     };
 
-    sessionStorage.setItem('usas_student_session_cache', JSON.stringify(session));
+    localStorage.setItem('usas_student_session_cache', JSON.stringify(session));
     sessionStorage.setItem(
       'usas_login_throttle_cache',
       JSON.stringify({
