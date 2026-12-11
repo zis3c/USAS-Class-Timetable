@@ -1,0 +1,233 @@
+import { useState, useEffect } from 'react';
+import { useTheme } from '@/app/providers/ThemeProvider';
+import { useModalA11y } from '@/shared/lib/useModalA11y';
+import { useAuth } from '@/app/providers/AuthProvider';
+import { useLanguage } from '@/app/providers/LanguageProvider';
+import { X, FileText, MapPin, Calendar, Clock, AlertCircle } from 'lucide-react';
+import type { TimetableItem } from '@/shared/types/usas';
+
+type ExamScheduleModalProps = {
+  isOpen: boolean;
+  onClose: () => void;
+  courses?: TimetableItem[];
+  isDemo?: boolean;
+};
+
+export default function ExamScheduleModal({ isOpen, onClose, courses = [], isDemo: propIsDemo }: ExamScheduleModalProps) {
+  const modalRef = useModalA11y(isOpen, onClose);
+  const { theme } = useTheme();
+  const { session } = useAuth();
+  const { t } = useLanguage();
+  const isLight = theme === 'light';
+  const isDemo = propIsDemo ?? session?.isDemo ?? false;
+
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setShouldRender(true);
+      let raf1 = 0;
+      let raf2 = 0;
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setAnimate(true));
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+      };
+    } else {
+      setAnimate(false);
+      const timer = setTimeout(() => setShouldRender(false), 200);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
+
+  if (!shouldRender) return null;
+
+  // The USAS backend exposes no per-course exam schedule early in the semester;
+  // only real exam_date fields are shown, never synthesized dates, halls or seats.
+  const examFields = (course: TimetableItem) => course as unknown as {
+    exam_date?: string;
+    exam_time?: string;
+    exam_venue?: string;
+    exam_seat?: string | number;
+  };
+
+  const countdownFrom = (date: Date) => Math.max(0, Math.ceil((date.getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
+
+  const realExamList = courses
+    .filter(c => Boolean(examFields(c).exam_date))
+    .map(c => {
+      const fields = examFields(c);
+      const examDate = new Date(String(fields.exam_date));
+      const validDate = !Number.isNaN(examDate.getTime());
+      const seatRaw = fields.exam_seat;
+      const seatText = seatRaw === undefined || seatRaw === null || String(seatRaw).trim() === ''
+        ? ''
+        : `Meja #${String(seatRaw).replace(/^#/, '').replace(/^meja\s*/i, '')}`;
+
+      return {
+        id: c.course_id || c.kod_kursus || '',
+        name: c.course_name || c.kursus || '',
+        date: validDate
+          ? examDate.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })
+          : String(fields.exam_date),
+        time: fields.exam_time || '',
+        venue: fields.exam_venue || '',
+        seatNo: seatText,
+        countdownDays: validDate ? countdownFrom(examDate) : 0,
+        isDemoSample: false,
+      };
+    })
+    .sort((a, b) => a.countdownDays - b.countdownDays);
+
+  const demoExamList = isDemo ? courses.map((c, i) => {
+    const baseDate = new Date();
+    baseDate.setDate(baseDate.getDate() + 14);
+    const examDate = new Date(baseDate);
+    examDate.setDate(baseDate.getDate() + (i * 2));
+    const dayStr = examDate.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
+    const diffTime = Math.abs(examDate.getTime() - Date.now());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    return {
+      id: c.course_id || c.kod_kursus,
+      name: c.course_name || c.kursus,
+      date: dayStr,
+      time: i % 2 === 0 ? '09:00 AM - 12:00 PM' : '02:30 PM - 05:30 PM',
+      venue: 'Dewan Besar USAS',
+      seatNo: `Meja #${(i + 1) * 12 + 5}`,
+      countdownDays: diffDays,
+      isDemoSample: true
+    };
+  }) : [];
+
+  const examList = isDemo ? demoExamList : realExamList;
+  const hasExams = examList.length > 0;
+
+  return (
+    <div ref={modalRef} role="dialog" aria-modal="true" aria-label="Jadual Peperiksaan" className={`fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md transition-all duration-200 ${
+      animate ? 'bg-slate-900/30 opacity-100' : 'bg-slate-900/0 opacity-0 pointer-events-none'
+    }`}>
+      
+      <div className={`rounded-xl w-full max-w-[92vw] sm:max-w-3xl border pt-4 px-4 sm:px-6 pb-6 relative transition-all duration-200 transform flex flex-col gap-5 min-h-0 max-h-[85dvh] sm:max-h-[90dvh] ${
+        animate ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+      } ${
+        isLight 
+          ? 'bg-white border-slate-200 shadow-xl text-slate-800' 
+          : 'bg-[#0A1428]/95 border-white/10 text-white shadow-2xl'
+      }`}>
+        <div className="flex items-center justify-between gap-3 flex-shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border ${
+              isLight ? 'bg-amber-50 border-amber-200 text-amber-600' : 'bg-amber-400/10 border-amber-400/20 text-amber-400'
+            }`}>
+              <FileText className="w-5 h-5" />
+            </div>
+            <div className="text-left min-w-0">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <h3 className={`text-sm sm:text-base font-bold leading-tight truncate ${isLight ? 'text-slate-800' : 'text-white'}`}>
+                  {t('examModalTitle')}
+                </h3>
+                {isDemo && (
+                  <span className="shrink-0 px-1 py-px rounded text-[8px] font-extrabold leading-none bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                    {t('demoMode')}
+                  </span>
+                )}
+              </div>
+              <p className={`text-[11px] sm:text-xs font-semibold leading-tight truncate ${isLight ? 'text-slate-500' : 'text-white/40'}`}>
+                {t('examModalDesc')}
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            className={`flex-shrink-0 p-1.5 rounded-md transition-colors ${
+              isLight ? 'text-slate-400 hover:text-slate-600 hover:bg-slate-100' : 'text-white/30 hover:text-white hover:bg-white/[0.06]'
+            }`}
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div data-lenis-prevent className="space-y-3 overflow-y-auto flex-1 min-h-0 pr-1 usas-scrollbar touch-pan-y overscroll-contain">
+          {!hasExams ? (
+            <div className={`py-10 px-5 text-center rounded-2xl border flex flex-col items-center justify-center gap-3 ${
+              isLight ? 'bg-slate-50/70 border-slate-200 text-slate-600' : 'bg-white/[0.02] border-white/[0.06] text-white/50'
+            }`}>
+              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border ${
+                isLight ? 'bg-amber-50 border-amber-200 text-amber-600' : 'bg-amber-400/10 border-amber-400/20 text-amber-400'
+              }`}>
+                <AlertCircle className="w-6 h-6" />
+              </div>
+              <div className="max-w-md space-y-1.5">
+                <h4 className={`text-sm font-bold ${isLight ? 'text-slate-800' : 'text-white'}`}>
+                  {t('examNotPublishedTitle')}
+                </h4>
+                <p className="text-xs leading-relaxed opacity-80">
+                  {t('examNotPublishedDesc1')}
+                </p>
+                <p className="text-[11px] leading-relaxed opacity-60">
+                  {t('examNotPublishedDesc2')}
+                </p>
+              </div>
+            </div>
+          ) : (
+            examList.map((e, idx) => (
+              <div key={idx} className={`p-3 sm:p-4 rounded-xl border flex flex-col gap-2.5 shadow-sm transition-all ${
+                isLight
+                  ? 'bg-slate-50/70 border-slate-200 hover:bg-slate-50'
+                  : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.04]'
+              }`}>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    <span className="text-xs font-black px-2 py-0.5 rounded bg-amber-500/20 text-amber-500 border border-amber-500/30">
+                      {e.id}
+                    </span>
+                    {e.seatNo && (
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                        isLight ? 'bg-slate-200 text-slate-700' : 'bg-white/10 text-white/70'
+                      }`}>
+                        {e.seatNo}
+                      </span>
+                    )}
+                  </div>
+                  <span className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold border ${
+                    isLight
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                  }`}>
+                    {e.countdownDays} {t('examDaysLeft')}
+                  </span>
+                </div>
+
+                <h4 className={`text-xs sm:text-sm font-bold leading-snug ${isLight ? 'text-slate-800' : 'text-white'}`}>
+                  {e.name}
+                </h4>
+
+                <div className={`flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] sm:text-xs ${isLight ? 'text-slate-600' : 'text-white/60'}`}>
+                  {e.venue && (
+                    <span className="flex items-center gap-1.5 font-semibold text-sky-500">
+                      <MapPin className="w-3.5 h-3.5 flex-shrink-0" /> {e.venue}
+                    </span>
+                  )}
+                  {e.date && (
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <Calendar className="w-3.5 h-3.5 flex-shrink-0 text-amber-500" /> {e.date}
+                    </span>
+                  )}
+                  {e.time && (
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <Clock className="w-3.5 h-3.5 flex-shrink-0 text-slate-400" /> {e.time}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
