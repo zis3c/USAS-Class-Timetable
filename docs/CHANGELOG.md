@@ -99,7 +99,7 @@ First public release of the USAS Class Timetable portal.
 
 **Timetable & Planning**
 
-- Lecturer directory lookup — official e-mail, position and extension fetched on demand.
+- Lecturer directory lookup - official e-mail, position and extension fetched on demand.
 - Live Next Class card, clash detection and an attendance meter.
 - GPA target calculator and exam schedule viewer.
 - Smart QR attendance scanning.
@@ -112,7 +112,7 @@ First public release of the USAS Class Timetable portal.
 - Optional custom lockscreen background image with an adjustable background-blur slider (0–40 px).
 - Universal `.ICS` calendar export (Google Calendar, Apple iCal, Microsoft Outlook).
 - WhatsApp and QR timetable sharing, plus a schedule comparison tool.
-- Compare schedule results show both **common free time** and a **combined class schedule** (your classes and your friend's, labelled per day). Colour marks the owner — your classes are amber, your friend's are blue.
+- Compare schedule results show both **common free time** and a **combined class schedule** (your classes and your friend's, labelled per day). Colour marks the owner - your classes are amber, your friend's are blue.
 - **Group compare**: add several friends (scan/upload their QR codes or paste invite links) and see the **common free time for everyone** plus a per-person class schedule, each person in their own colour.
 
 **Landing Page & Presentation**
@@ -159,7 +159,7 @@ First public release of the USAS Class Timetable portal.
 - The compare-schedule camera scanner is more robust: the scan loop can no longer die on a bad frame, and the "Camera Ready" preview is tappable to start the camera manually.
 - QR timetable scan/upload is now reliable on mobile: large photos are decoded at several scales (avoiding mobile canvas/memory limits), the camera requests a higher resolution, and the share QR is generated and displayed larger.
 - The compare schedule results view ("Common Free Time") now scrolls instead of being clipped when the merged schedule is long.
-- Compare/share and attendance QR scanning now detects both normal and light-on-dark (inverted) codes. Phone screens and dark-mode displays often render the QR inverted, which the previous `jsQR` inversion setting skipped entirely — this was the main reason "nothing was detected" when scanning or uploading a QR.
+- Compare/share and attendance QR scanning now detects both normal and light-on-dark (inverted) codes. Phone screens and dark-mode displays often render the QR inverted, which the previous `jsQR` inversion setting skipped entirely - this was the main reason "nothing was detected" when scanning or uploading a QR.
 - Turnstile captcha failures are now reported with their real reason instead of a generic "invalid response" message: the proxy logs and returns the Cloudflare `error-codes`, and the login client surfaces a 403 captcha rejection correctly.
 - Compare schedule share links now work for signed-out recipients: the `?compare_schedule=` payload is captured and kept across the login flow instead of being dropped when the recipient is not yet authenticated.
 - The "back to scan" control in the compare modal now restarts the camera (previously it returned early because the scan state was still `success`).

@@ -7,7 +7,7 @@ const DIST = 'dist/assets';
 const BUDGET_KB = Number(process.env.BUNDLE_BUDGET_KB || 600);
 
 if (!existsSync(DIST)) {
-  console.error(`Bundle directory "${DIST}" not found — run the build first.`);
+  console.error(`Bundle directory "${DIST}" not found - run the build first.`);
   process.exit(1);
 }
 

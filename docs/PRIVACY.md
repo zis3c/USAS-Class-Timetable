@@ -13,7 +13,7 @@ Browser (student device)
 Cloudflare Pages Function
   │  endpoint + method allowlist, body-size limit, no body or password logging
   ▼
-https://mobile.usas.edu.my   (official USAS UMC API — receives credentials)
+https://mobile.usas.edu.my   (official USAS UMC API - receives credentials)
 
 Stored on device: localStorage = persistent session, timetable cache, notes, preferences · sessionStorage = temporary login throttle, pending compare payload
 Third parties: optional Sentry (errors), optional Cloudflare Web Analytics

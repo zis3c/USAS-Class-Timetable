@@ -35,7 +35,7 @@ Most authenticated endpoints require:
 
 ## Endpoints
 
-### 1. Login — `/student/login_student.php`
+### 1. Login - `/student/login_student.php`
 
 Request:
 
@@ -61,14 +61,14 @@ Response:
 
 `status` is `1` on success (number or string), otherwise `0`.
 
-### 2. Student profile — `/student/get_student_profile.php`
+### 2. Student profile - `/student/get_student_profile.php`
 
 Request: base payload with `request_type: "student_profile"`.
 
 Response keys: `server_response_profil`, `server_response_akademik`,
 `server_response_waris`, `server_response_kew`, `server_response_dp`.
 
-### 3. Timetable — `/student/get_timetable_stud.php`
+### 3. Timetable - `/student/get_timetable_stud.php`
 
 Request: base payload with `request_type: "jadual_kuliah"`.
 
@@ -95,9 +95,9 @@ Response:
 }
 ```
 
-### 4. Attendance — `/student/get_kehadiran_kuliah.php`
+### 4. Attendance - `/student/get_kehadiran_kuliah.php`
 
-**A. Enrolled courses** — `request_type: "senarai_kursus"`:
+**A. Enrolled courses** - `request_type: "senarai_kursus"`:
 
 ```json
 {
@@ -119,7 +119,7 @@ Response:
 }
 ```
 
-**B. Attendance report** — `request_type: "laporan_kehadiran"` with `group_id`:
+**B. Attendance report** - `request_type: "laporan_kehadiran"` with `group_id`:
 
 ```json
 {
@@ -133,11 +133,11 @@ Response:
 > `course_id`/`course_name`/`lecturer`, while `senarai_kursus` uses
 > `kod_kursus`/`kursus`/`pensyarah`. The client normalises both.
 
-### 5. Attendance QR — `/student/get_scan_qr_v2.php`
+### 5. Attendance QR - `/student/get_scan_qr_v2.php`
 
 Request: base payload with `request_type: "scan_qr"` and the scanned value.
 
-### 6. Staff directory — `/student/get_directory_staff_v2.php`
+### 6. Staff directory - `/student/get_directory_staff_v2.php`
 
 Request:
 

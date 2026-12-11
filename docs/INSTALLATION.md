@@ -94,7 +94,7 @@ The landing page plays a tutorial video from `public/videos/usas-timetable-guide
 
 ### Replacing the video
 
-Drop the new clip at the same path (or update `GUIDE_VIDEO_SRC` in `src/features/landing/components/LandingSecondarySections.tsx`). Prefer an **H.264 / AAC MP4** so every modern browser can play it, and keep 1080p as the maximum resolution — the player renders at roughly 672 px wide on the landing page.
+Drop the new clip at the same path (or update `GUIDE_VIDEO_SRC` in `src/features/landing/components/LandingSecondarySections.tsx`). Prefer an **H.264 / AAC MP4** so every modern browser can play it, and keep 1080p as the maximum resolution; the player renders at roughly 672 px wide on the landing page.
 
 ### Compressing with FFmpeg
 
