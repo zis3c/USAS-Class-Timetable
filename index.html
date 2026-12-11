@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/usas-logo-light.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/usas-logo-dark.png" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/usas-logo-dark.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="An unofficial, independent student project by STEM USAS to preview, format, and export your USAS class timetable into calendar feeds (.ICS), printable A4 PDFs, and lockscreen wallpapers. Not affiliated with or endorsed by Universiti Sultan Azlan Shah." />
+    <meta property="og:title" content="USAS Class Timetable" />
+    <meta property="og:description" content="An unofficial, independent USAS class timetable portal by STEM USAS. Not affiliated with or endorsed by Universiti Sultan Azlan Shah." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jadualkelas.zis3c.dev/" />
+    <meta property="og:image" content="/seo-preview.svg" />
+    <meta property="og:image:alt" content="USAS Class Timetable preview image" />
+    <meta property="og:site_name" content="USAS Class Timetable" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="USAS Class Timetable" />
+    <meta name="twitter:description" content="An unofficial, independent USAS class timetable portal by STEM USAS. Not affiliated with or endorsed by Universiti Sultan Azlan Shah." />
+    <meta name="twitter:image" content="/seo-preview.svg" />
+    <meta name="twitter:image:alt" content="USAS Class Timetable preview image" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="https://jadualkelas.zis3c.dev/" />
+    <meta name="keywords" content="USAS, Universiti Sultan Azlan Shah, timetable, class schedule, student portal, PDF export, wallpaper export" />
+    <meta name="theme-color" content="#070F22" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; media-src 'self'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' https://static.cloudflareinsights.com; frame-src 'self'; worker-src 'self' blob:; connect-src 'self' https://mobile.usas.edu.my https://api.waktusolat.app https://static.cloudflareinsights.com https://cloudflareinsights.com https://fonts.googleapis.com https://fonts.gstatic.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io; upgrade-insecure-requests" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(), geolocation=(), payment=(), usb=()" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>USAS Class Timetable | Universiti Sultan Azlan Shah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      /* Critical above-the-fold: instant dark background */
+      html, body { background: #070F22; margin: 0; padding: 0; }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "USAS Class Timetable",
+        "description": "An unofficial, independent student project by STEM USAS to preview, format, and export your USAS class timetable into calendar feeds (.ICS), printable A4 PDFs, and lockscreen wallpapers. Not affiliated with or endorsed by Universiti Sultan Azlan Shah.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web"
+      }
+    </script>
+  </head>
+  <body class="bg-[#070F22] text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 overflow-x-hidden">
+    <div id="root" class="min-h-screen w-full overflow-x-hidden">
+      <noscript>
+        <main>
+          <h1>Jadual Kelas USAS</h1>
+          <p>Portal jadual kelas Universiti Sultan Azlan Shah untuk pelajar USAS.</p>
+          <p>Semak, format, dan eksport jadual kelas kepada PDF, wallpaper, atau kalendar ICS.</p>
+        </main>
+      </noscript>
+    </div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>
